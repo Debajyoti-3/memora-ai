@@ -5,6 +5,7 @@ import { MESSAGES } from "../constants/messages";
 import { Sidebar } from "../components/dashboard/Sidebar";
 import { ChatArea } from "../components/dashboard/ChatArea";
 import { ProfileModal } from "../components/dashboard/ProfileModal";
+import { useTextToSpeech } from "../hooks/useTextToSpeech";
 
 export const Dashboard = ({ user, setUser, setView }) => {
   const [conversations, setConversations] = useState([]);
@@ -13,6 +14,18 @@ export const Dashboard = ({ user, setUser, setView }) => {
   const [inputText, setInputText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [copiedIndex, setCopiedIndex] = useState(null);
+  const [autoSpeakReplies, setAutoSpeakReplies] = useState(
+    () => localStorage.getItem("memora_auto_speak_replies") === "true",
+  );
+  const autoSpeakRepliesRef = useRef(autoSpeakReplies);
+  const {
+    isSupported: isSpeechSynthesisSupported,
+    isSpeaking,
+    speakingMessageId,
+    errorMessage: speechErrorMessage,
+    speakText,
+    stopSpeaking,
+  } = useTextToSpeech();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
@@ -53,6 +66,19 @@ export const Dashboard = ({ user, setUser, setView }) => {
   useEffect(() => {
     activeConversationIdRef.current = activeConversationId;
   }, [activeConversationId]);
+
+  useEffect(() => {
+    stopSpeaking();
+  }, [activeConversationId, stopSpeaking]);
+
+  const handleAutoSpeakChange = (enabled) => {
+    autoSpeakRepliesRef.current = enabled;
+    localStorage.setItem("memora_auto_speak_replies", String(enabled));
+    setAutoSpeakReplies(enabled);
+    if (!enabled) {
+      stopSpeaking();
+    }
+  };
 
   useEffect(() => {
     const handleOutsideClick = (e) => {
@@ -265,6 +291,13 @@ export const Dashboard = ({ user, setUser, setView }) => {
             ]);
           });
 
+          if (autoSpeakRepliesRef.current) {
+            speakText(
+              result.assistantMessage.content,
+              result.assistantMessage._id,
+            );
+          }
+
           fetchConversations();
         }
       } else {
@@ -302,6 +335,7 @@ export const Dashboard = ({ user, setUser, setView }) => {
     e?.preventDefault();
     if (!inputText.trim()) return;
 
+    stopSpeaking();
     const textToSend = inputText;
     setInputText("");
 
@@ -421,6 +455,14 @@ export const Dashboard = ({ user, setUser, setView }) => {
         handleCopyCode={handleCopyCode}
         copiedIndex={copiedIndex}
         handleRetryMessage={handleRetryMessage}
+        autoSpeakReplies={autoSpeakReplies}
+        onAutoSpeakChange={handleAutoSpeakChange}
+        isSpeechSynthesisSupported={isSpeechSynthesisSupported}
+        isSpeaking={isSpeaking}
+        speakingMessageId={speakingMessageId}
+        speechErrorMessage={speechErrorMessage}
+        speakText={speakText}
+        stopSpeaking={stopSpeaking}
         textInputRef={textInputRef}
         feedEndRef={feedEndRef}
       />

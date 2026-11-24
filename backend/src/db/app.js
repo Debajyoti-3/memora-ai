@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-import env from "dotenv"
 
 const DB_name = process.env.DB_NAME
 

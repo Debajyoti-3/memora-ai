@@ -28,6 +28,7 @@ graph TD
 ## Key Features
 
 *  **Persistent Long-Term Memory**: Automatically tracks preferences, software stacks, goals, and facts across different chat sessions.
+* **Voice interaction**: Transcribe speech into chat, play assistant replies aloud, or enable automatic spoken replies. Voice transcripts use the existing chat and memory pipeline.
 *  **Relevance Scoring Pipeline**: Evaluates memories for relevance on every prompt using keyword matching based on:
   * **Similarity** (60% weight) - Keyword overlaps.
   * **Importance** (25% weight) - Assigned by Gemini (1–10 scale) during extraction.
@@ -126,3 +127,4 @@ Memora AI incorporates user privacy indicators:
 * **Account-Bound Isolation**: Memories are query-scoped to individual users.
 * **Agreement Consent**: Users must review and accept the [Privacy Policy Page](file:///C:/Users/Asus/xCODE/memora-ai/frontend/src/pages/PrivacyPolicy.jsx) before submitting signup credentials.
 * **Strict API Pipelines**: Transmissions to Gemini contain only current prompt context and relevant context-matched metadata (no raw passwords or session tables).
+* **Voice controls**: Speech recognition uses the browser's Web Speech API, and spoken replies use browser speech synthesis. Recognition availability and audio processing depend on the browser; transcripts are handled as regular chat messages.

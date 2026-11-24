@@ -5,6 +5,8 @@ import {
   MicIcon,
   MicActiveIcon,
   MicOffIcon,
+  SpeakerIcon,
+  StopIcon,
 } from "../Icons";
 import { MarkdownMessage } from "../MarkdownMessage";
 import { ErrorBubble } from "./ErrorBubble";
@@ -28,6 +30,14 @@ export const ChatArea = ({
   handleCopyCode,
   copiedIndex,
   handleRetryMessage,
+  autoSpeakReplies,
+  onAutoSpeakChange,
+  isSpeechSynthesisSupported,
+  isSpeaking,
+  speakingMessageId,
+  speechErrorMessage,
+  speakText,
+  stopSpeaking,
   textInputRef,
   feedEndRef,
 }) => {
@@ -63,6 +73,7 @@ export const ChatArea = ({
   });
 
   const handleMicClick = () => {
+    stopSpeaking();
     if (isListening) {
       stopListening();
     } else {
@@ -198,11 +209,48 @@ export const ChatArea = ({
                   ) : msg.role === "user" ? (
                     <div className="message-text">{msg.content}</div>
                   ) : (
-                    <MarkdownMessage
-                      content={msg.content}
-                      onCopyCode={handleCopyCode}
-                      copiedIndex={copiedIndex}
-                    />
+                    <>
+                      <MarkdownMessage
+                        content={msg.content}
+                        onCopyCode={handleCopyCode}
+                        copiedIndex={copiedIndex}
+                      />
+                      <div className="message-speech-controls">
+                        <button
+                          type="button"
+                          className="message-speech-btn"
+                          onClick={() =>
+                            speakingMessageId === msg._id && isSpeaking
+                              ? stopSpeaking()
+                              : speakText(msg.content, msg._id)
+                          }
+                          disabled={!isSpeechSynthesisSupported}
+                          aria-label={
+                            speakingMessageId === msg._id && isSpeaking
+                              ? "Stop speaking this reply"
+                              : "Speak this reply"
+                          }
+                          title={
+                            !isSpeechSynthesisSupported
+                              ? "Speech playback is not supported in this browser"
+                              : speakingMessageId === msg._id && isSpeaking
+                              ? "Stop speaking"
+                              : "Speak reply"
+                          }
+                        >
+                          {speakingMessageId === msg._id && isSpeaking ? (
+                            <StopIcon size={14} />
+                          ) : (
+                            <SpeakerIcon size={16} />
+                          )}
+                          <span>
+                            {speakingMessageId === msg._id && isSpeaking
+                              ? "Stop"
+                              : "Speak"}
+                          </span>
+                        </button>
+                      </div>
+                    </>
                   )}
                 </div>
                 {msg.role === "user" && (
@@ -256,9 +304,39 @@ export const ChatArea = ({
                   <span>Press Enter to send, Shift + Enter for new line</span>
                 </span>
               )}
+              {speechErrorMessage && !errorMessage && (
+                <span
+                  className="chat-input-voice-status error"
+                  role="status"
+                >
+                  {speechErrorMessage}
+                </span>
+              )}
             </div>
 
             <div className="chat-input-actions">
+              <button
+                type="button"
+                className={`auto-speak-btn ${autoSpeakReplies ? "active" : ""}`}
+                onClick={() => onAutoSpeakChange(!autoSpeakReplies)}
+                disabled={!isSpeechSynthesisSupported}
+                aria-pressed={autoSpeakReplies}
+                aria-label={
+                  autoSpeakReplies
+                    ? "Turn off automatic spoken replies"
+                    : "Turn on automatic spoken replies"
+                }
+                title={
+                  isSpeechSynthesisSupported
+                    ? autoSpeakReplies
+                      ? "Automatic spoken replies on"
+                      : "Automatically speak replies"
+                    : "Speech playback is not supported in this browser"
+                }
+              >
+                <SpeakerIcon size={15} />
+                <span>Auto</span>
+              </button>
               <button
                 type="button"
                 className={`mic-btn ${isListening ? "listening" : ""} ${errorMessage ? "error" : ""}`}
