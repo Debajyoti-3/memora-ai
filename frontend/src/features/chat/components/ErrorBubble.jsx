@@ -1,4 +1,4 @@
-import { parseError } from "../../services/errorParser";
+import { parseError } from "../../../services/errorParser";
 
 const RateLimitIcon = () => (
   <svg

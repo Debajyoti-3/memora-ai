@@ -1,5 +1,6 @@
-import React from "react";
-import { TrashIcon } from "../Icons";
+import { Dialog, DialogContent, DialogTitle } from "../../../components/ui/dialog";
+import { useRef } from "react";
+import { TrashIcon } from "../../../components/common/Icons";
 
 export const ProfileModal = ({
   isProfileOpen,
@@ -13,19 +14,20 @@ export const ProfileModal = ({
   isDeletingMemoryId,
   handleDeleteMemory,
 }) => {
-  if (!isProfileOpen) return null;
-
+  const returnFocusRef = useRef(null);
   return (
-    <div
-      className="profile-modal-overlay"
-      onClick={() => setIsProfileOpen(false)}
-    >
-      <div
+    <Dialog open={isProfileOpen} onOpenChange={setIsProfileOpen}>
+      <DialogContent
         className="profile-modal-card"
-        onClick={(e) => e.stopPropagation()}
+        aria-describedby={undefined}
+        onOpenAutoFocus={() => { returnFocusRef.current = document.activeElement; }}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          returnFocusRef.current?.focus();
+        }}
       >
         <div className="profile-modal-header">
-          <h3 className="profile-modal-title">
+          <DialogTitle className="profile-modal-title">
             <svg
               width="18"
               height="18"
@@ -39,8 +41,8 @@ export const ProfileModal = ({
             >
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             </svg>
-            <span>Security & Memories</span>
-          </h3>
+            <span>Your profile & memories</span>
+          </DialogTitle>
           <button
             className="profile-modal-close-btn"
             onClick={() => setIsProfileOpen(false)}
@@ -93,7 +95,7 @@ export const ProfileModal = ({
                   ></rect>
                   <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                 </svg>
-                End-to-end Encrypted Session
+                Signed-in account
               </span>
             </div>
           </div>
@@ -122,7 +124,7 @@ export const ProfileModal = ({
                 fontSize: "14px",
               }}
             >
-              Retrieving secure memories...
+              Loading your memories...
             </div>
           ) : memories.length === 0 ? (
             <div className="memory-empty-state">
@@ -243,7 +245,7 @@ export const ProfileModal = ({
             </span>
           </div>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

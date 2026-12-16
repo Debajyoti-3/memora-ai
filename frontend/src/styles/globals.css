@@ -1,43 +1,45 @@
+@import "tailwindcss";
 /* ==========================================================================
    Memora AI - Premium Design System (Claude-Inspired Editorial Brand)
    ========================================================================== */
 
-/* Design Tokens (DESIGN.md) - Carbon Cyber Palette */
+/* Shared notebook design tokens. */
 :root {
   /* Colors */
-  --color-primary: #84cc16;
-  --color-primary-active: #65a30d;
-  --color-primary-disabled: #27272a;
-  --color-ink: #f4f4f5;
-  --color-body: #a1a1aa;
-  --color-body-strong: #d4d4d8;
-  --color-muted: #71717a;
-  --color-muted-soft: #52525b;
-  --color-hairline: #27272a;
-  --color-hairline-soft: #18181b;
+  --color-primary: #382A20;
+  --color-primary-active: #513c2d;
+  --color-primary-disabled: #ddd7ce;
+  --color-ink: #1C1C1A;
+  --color-body: #6B6862;
+  --color-body-strong: #403c36;
+  --color-muted: #6B6862;
+  --color-muted-soft: #746f67;
+  --color-hairline: #E5E1DA;
+  --color-hairline-soft: #F0EEE9;
   
-  --color-canvas: #09090b;
-  --color-surface-soft: #18181b;
-  --color-surface-card: #27272a;
-  --color-surface-cream-strong: #3f3f46;
+  --color-canvas: #FAF9F6;
+  --color-surface-soft: #F0EEE9;
+  --color-surface-card: #FFFFFF;
+  --color-surface-cream-strong: #eae6df;
   
   --color-surface-dark: #040405;
-  --color-surface-dark-elevated: #18181b;
-  --color-surface-dark-soft: #09090b;
+  --color-surface-dark-elevated: #382A20;
+  --color-surface-dark-soft: #FAF9F6;
   
-  --color-on-primary: #09090b;
-  --color-on-dark: #f4f4f5;
-  --color-on-dark-soft: #a1a1aa;
+  --color-on-primary: #FFFFFF;
+  --color-on-dark: #faf9f6;
+  --color-on-dark-soft: #d4cec4;
   
-  --color-success: #84cc16;
-  --color-warning: #eab308;
-  --color-error: #ef4444;
-  --color-accent-teal: #14b8a6;
+  --color-success: #47684b;
+  --color-warning: #86601d;
+  --color-error: #b43d30;
+  --color-accent-teal: #486c61;
   --color-accent-amber: #f59e0b;
 
   /* Typography Fallbacks */
-  --font-display: "Outfit", "Inter", -apple-system, sans-serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-display: var(--font-serif);
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Spacing Scale */
@@ -60,15 +62,17 @@
   --rounded-full: 50%;
 
   /* Shadow (Adjusted for dark canvas) */
-  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 20px -2px rgba(0, 0, 0, 0.5), 0 2px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-subtle: 0 1px 3px rgba(56, 42, 32, 0.05);
+  --shadow-md: 0 4px 20px -2px rgba(56, 42, 32, 0.06), 0 2px 6px -1px rgba(56, 42, 32, 0.03);
 }
 
 /* CSS Reset */
+@layer base {
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
 }
 
 body {
@@ -479,4 +483,18 @@ body {
   border-radius: var(--rounded-full);
   background-color: var(--color-primary);
   animation: pulseDot 1.5s infinite ease-in-out;
+}
+@theme inline {
+  --color-background: var(--color-canvas);
+  --color-foreground: var(--color-ink);
+  --color-primary-foreground: var(--color-on-primary);
+  --color-border: var(--color-hairline);
+  --color-muted-foreground: var(--color-body);
+  --color-ring: #a64a2d;
+  --font-serif: "Lora", Georgia, serif;
+}
+:root { --background: #faf9f6; --foreground: #1c1c1a; --primary: #382a20; --primary-foreground: #fff; --muted: #f0eee9; --muted-foreground: #6b6862; --border: #e5e1da; --ring: #a64a2d; --radius: .5rem; }
+@theme inline {
+  --color-primary: var(--primary);
+  --color-secondary: var(--muted);
 }

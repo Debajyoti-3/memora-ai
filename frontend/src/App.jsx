@@ -4,7 +4,8 @@ import { Landing } from "./pages/Landing";
 import { Auth } from "./pages/Auth";
 import { Dashboard } from "./pages/Dashboard";
 import { PrivacyPolicy } from "./pages/PrivacyPolicy";
-import "./App.css";
+import "./styles/workspace.css";
+import "./styles/editorial.css";
 
 function App() {
   // Global user state (session persistence)

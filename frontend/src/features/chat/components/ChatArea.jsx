@@ -5,10 +5,10 @@ import {
   MicIcon,
   MicActiveIcon,
   MicOffIcon,
-} from "../Icons";
-import { MarkdownMessage } from "../MarkdownMessage";
+} from "../../../components/common/Icons";
+import { MarkdownMessage } from "../../../components/common/MarkdownMessage";
 import { ErrorBubble } from "./ErrorBubble";
-import { useSpeechToText } from "../../hooks/useSpeechToText";
+import { useSpeechToText } from "../hooks/useSpeechToText";
 
 export const ChatArea = ({
   sidebarOpen,
@@ -113,6 +113,8 @@ export const ChatArea = ({
                 toggleSidebarCollapsed();
               }
             }}
+            aria-label="Toggle conversations sidebar"
+            aria-expanded={sidebarOpen || !sidebarCollapsed}
             title={sidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
           >
             <MenuIcon />
@@ -126,7 +128,7 @@ export const ChatArea = ({
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          <span className="pulse-dot"></span>
+          
           <span
             className="caption"
             style={{
@@ -135,7 +137,7 @@ export const ChatArea = ({
               fontWeight: "600",
             }}
           >
-            Memora model online
+            Your thinking space
           </span>
         </div>
       </header>
@@ -146,11 +148,9 @@ export const ChatArea = ({
           <div className="welcome-logo">
             <MemoraLogo size={48} />
           </div>
-          <h1 className="welcome-title">Meet your thinking partner.</h1>
+          <h1 className="welcome-title">A fresh page for your thoughts.</h1>
           <p className="welcome-subtitle">
-            Memora is designed to help you organize thoughts, remember
-            context, and execute workflows in a humanist, warm-cream
-            dashboard.
+            Work through an idea, ask a question, or pick up where you left off. Your context comes with you.
           </p>
 
           {/* Quick Prompt Suggestions */}
@@ -169,7 +169,7 @@ export const ChatArea = ({
           </div>
         </div>
       ) : (
-        <div className="messages-feed">
+        <div className="messages-feed" role="log" aria-label="Conversation messages">
           {isMessagesLoading ? (
             <div
               style={{
@@ -216,7 +216,7 @@ export const ChatArea = ({
             <div className="message-row assistant">
               <div className="message-avatar">AI</div>
               <div className="message-bubble">
-                <div className="typing-bubble">
+                <div className="typing-bubble" role="status" aria-label="Memora is thinking">
                   <span className="typing-dot"></span>
                   <span className="typing-dot"></span>
                   <span className="typing-dot"></span>
@@ -234,7 +234,8 @@ export const ChatArea = ({
           <textarea
             ref={textInputRef}
             className="chat-textarea"
-            placeholder="Ask anything, query your context, or write a prompt..."
+            aria-label="Message Memora"
+            placeholder="What’s on your mind?"
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             onKeyDown={handleTextareaKeyDown}
@@ -293,7 +294,7 @@ export const ChatArea = ({
                 type="submit"
                 className="send-message-btn"
                 disabled={!inputText.trim() || isTyping}
-                title="Send Prompt"
+                title="Send message" aria-label="Send message"
               >
                 <SendIcon />
               </button>

@@ -1,4 +1,4 @@
-import React from "react";
+
 import {
   MemoraLogo,
   PlusIcon,
@@ -6,7 +6,7 @@ import {
   EditIcon,
   TrashIcon,
   LogoutIcon,
-} from "../Icons";
+} from "../../../components/common/Icons";
 
 export const Sidebar = ({
   sidebarOpen,
@@ -49,7 +49,7 @@ export const Sidebar = ({
         }`}
       >
         <div className="sidebar-header">
-          <div
+          <button
             className="brand-wrapper"
             onClick={() => setView("landing")}
             style={{ cursor: "pointer" }}
@@ -61,7 +61,7 @@ export const Sidebar = ({
               <MemoraLogo />
             </span>
             <span className="brand-name">Memora AI</span>
-          </div>
+          </button>
         </div>
 
         <div className="sidebar-action">
@@ -136,6 +136,7 @@ export const Sidebar = ({
                     <input
                       type="text"
                       className="rename-input"
+                      aria-label="Conversation title"
                       value={editTitle}
                       onChange={(e) => setEditTitle(e.target.value)}
                       onKeyDown={(e) => {
@@ -277,18 +278,19 @@ export const Sidebar = ({
                   </div>
                 ) : (
                   <>
-                    <span className="conversation-title-text">
+                    <button className="conversation-title-text" aria-current={activeConversationId === conv._id ? "page" : undefined}>
                       {conv.title || "Chat Session"}
-                    </span>
+                    </button>
                     <div
-                      className="conversation-menu-container"
+                      className="conversation-menu-container" onKeyDown={(e) => { if (e.key === "Escape") { setMenuOpenConvId(null); e.currentTarget.querySelector("button")?.focus(); } }}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <button
                         className={`conversation-options-btn ${
                           menuOpenConvId === conv._id ? "active" : ""
                         }`}
-                        title="Options"
+                        title="Conversation options"
+                        aria-expanded={menuOpenConvId === conv._id}
                         onClick={(e) => {
                           e.stopPropagation();
                           setMenuOpenConvId(
@@ -335,7 +337,7 @@ export const Sidebar = ({
         </div>
 
         <div className="sidebar-footer">
-          <div
+          <button
             className="user-profile clickable"
             onClick={() => setIsProfileOpen(true)}
             title="View Profile & Memories"
@@ -345,7 +347,7 @@ export const Sidebar = ({
               <span className="user-name">{user?.fullName || "User"}</span>
               <span className="user-email">{user?.email}</span>
             </div>
-          </div>
+          </button>
           <button
             className="logout-icon-btn"
             onClick={handleLogout}

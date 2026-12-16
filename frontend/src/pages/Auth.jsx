@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { authAPI } from "../services/api";
-import { MemoraLogo, EyeIcon, EyeOffIcon } from "../components/Icons";
+import { MemoraLogo, EyeIcon, EyeOffIcon } from "../components/common/Icons";
 import { showAppToast } from "../services/errorParser";
 import { MESSAGES } from "../constants/messages";
 
@@ -101,8 +101,8 @@ export const Auth = ({ setUser, setView, navigateToPrivacy }) => {
           <h1 className="auth-title">Memora AI</h1>
           <p className="auth-subtitle">
             {authMode === "login"
-              ? "Enter your credentials to access your thinking partner"
-              : "Create an account to start remembering and context-chatting"}
+              ? "Welcome back. Pick up your train of thought."
+              : "A little space for your ideas. Make it yours."}
           </p>
         </div>
 
@@ -113,7 +113,7 @@ export const Auth = ({ setUser, setView, navigateToPrivacy }) => {
                 Full Name
               </label>
               <input
-                id="fullName"
+                id="fullName" autoComplete="name"
                 type="text"
                 className="text-input"
                 placeholder="e.g. Claude Shannon"
@@ -135,7 +135,7 @@ export const Auth = ({ setUser, setView, navigateToPrivacy }) => {
               Email address
             </label>
             <input
-              id="email"
+              id="email" autoComplete="email"
               type="email"
               className="text-input"
               placeholder="you@domain.com"
@@ -157,7 +157,7 @@ export const Auth = ({ setUser, setView, navigateToPrivacy }) => {
             </label>
             <div className="password-input-wrapper">
               <input
-                id="password"
+                id="password" autoComplete={authMode === "login" ? "current-password" : "new-password"}
                 type={showPassword ? "text" : "password"}
                 className="text-input"
                 placeholder="••••••••"

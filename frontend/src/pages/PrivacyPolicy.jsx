@@ -1,5 +1,5 @@
-import React from "react";
-import { MemoraLogo } from "../components/Icons";
+
+import { MemoraLogo } from "../components/common/Icons";
 
 export const PrivacyPolicy = ({ setView, previousView = "landing" }) => {
   return (
@@ -7,12 +7,12 @@ export const PrivacyPolicy = ({ setView, previousView = "landing" }) => {
       {/* Top Header */}
       <nav className="landing-nav">
         <div className="landing-nav-inner">
-          <div className="brand-wrapper" onClick={() => setView("landing")} style={{ cursor: "pointer" }}>
+          <button className="brand-wrapper" onClick={() => setView("landing")} style={{ cursor: "pointer" }}>
             <span className="brand-logo" style={{ color: "var(--color-primary)" }}>
               <MemoraLogo size={24} />
             </span>
             <span className="brand-name">Memora AI</span>
-          </div>
+          </button>
 
           <div className="nav-actions">
             <button 
@@ -117,7 +117,7 @@ export const PrivacyPolicy = ({ setView, previousView = "landing" }) => {
             onClick={() => setView(previousView)}
             style={{ padding: 0, fontSize: "13.5px", color: "var(--color-primary)" }}
           >
-            Return to signup
+            Go back
           </button>
         </div>
       </footer>
