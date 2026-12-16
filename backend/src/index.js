@@ -1,11 +1,11 @@
-import express from "express";
 import env from "dotenv";
-import cookieParser from "cookie-parser";
-import { connectDb } from "./db/app.js";
-import app from "./app.js";
 
 env.config();
-connectDb() //  returns Promise , so handling via then..catch
+
+const { connectDb } = await import("./db/app.js");
+const { default: app } = await import("./app.js");
+
+connectDb()
   .then(() => {
     app.on("Error", (error) => {
       console.log(`Error is: ${error}`);

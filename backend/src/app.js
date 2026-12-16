@@ -1,12 +1,7 @@
 import express from "express";
-import env from "dotenv";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { sendError, ERROR_CODES } from "./utils/apiResponse.js";
-
-env.config({
-  path: "./.env",
-});
 
 const app = express();
 

@@ -45,6 +45,14 @@ export const Dashboard = ({ user, setUser, setView }) => {
     setDeletingMemoryConfirmId,
     isDeletingMemoryId,
     handleDeleteMemory,
+    autoSpeakReplies,
+    handleAutoSpeakChange,
+    isSpeechSynthesisSupported,
+    isSpeaking,
+    speakingMessageId,
+    speechErrorMessage,
+    speakText,
+    stopSpeaking,
   } = useChatWorkspace({ user, setUser, setView });
   return (
     <div className="dashboard-container">
@@ -91,6 +99,14 @@ export const Dashboard = ({ user, setUser, setView }) => {
         handleCopyCode={handleCopyCode}
         copiedIndex={copiedIndex}
         handleRetryMessage={handleRetryMessage}
+        autoSpeakReplies={autoSpeakReplies}
+        onAutoSpeakChange={handleAutoSpeakChange}
+        isSpeechSynthesisSupported={isSpeechSynthesisSupported}
+        isSpeaking={isSpeaking}
+        speakingMessageId={speakingMessageId}
+        speechErrorMessage={speechErrorMessage}
+        speakText={speakText}
+        stopSpeaking={stopSpeaking}
         textInputRef={textInputRef}
         feedEndRef={feedEndRef}
       />

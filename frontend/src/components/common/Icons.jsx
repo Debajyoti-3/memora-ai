@@ -21,4 +21,4 @@ export const MemoraLogo = ({ size = 24, ...props }) => (
 );
 
 // Lucide aliases retain existing component interfaces throughout the app.
-export { Palette as PaletteIcon, Trash2 as TrashIcon, Plus as PlusIcon, ArrowUp as SendIcon, LogOut as LogoutIcon, PanelLeft as MenuIcon, Eye as EyeIcon, EyeOff as EyeOffIcon, Ellipsis as MoreIcon, Pencil as EditIcon, Mic as MicIcon, AudioLines as MicActiveIcon, MicOff as MicOffIcon } from "lucide-react";
+export { Volume2 as SpeakerIcon, Square as StopIcon, Palette as PaletteIcon, Trash2 as TrashIcon, Plus as PlusIcon, ArrowUp as SendIcon, LogOut as LogoutIcon, PanelLeft as MenuIcon, Eye as EyeIcon, EyeOff as EyeOffIcon, Ellipsis as MoreIcon, Pencil as EditIcon, Mic as MicIcon, AudioLines as MicActiveIcon, MicOff as MicOffIcon } from "lucide-react";

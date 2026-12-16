@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { authAPI, messageAPI } from "../../../services/api";
 import { showAppToast } from "../../../services/errorParser";
 import { MESSAGES } from "../../../constants/messages";
+import { useTextToSpeech } from "./useTextToSpeech";
 
 
 export function useChatWorkspace({ user, setUser, setView }) {
@@ -11,6 +12,18 @@ export function useChatWorkspace({ user, setUser, setView }) {
   const [inputText, setInputText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [copiedIndex, setCopiedIndex] = useState(null);
+  const [autoSpeakReplies, setAutoSpeakReplies] = useState(
+    () => localStorage.getItem("memora_auto_speak_replies") === "true",
+  );
+  const autoSpeakRepliesRef = useRef(autoSpeakReplies);
+  const {
+    isSupported: isSpeechSynthesisSupported,
+    isSpeaking,
+    speakingMessageId,
+    errorMessage: speechErrorMessage,
+    speakText,
+    stopSpeaking,
+  } = useTextToSpeech();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
@@ -63,6 +76,19 @@ export function useChatWorkspace({ user, setUser, setView }) {
       document.removeEventListener("mousedown", handleOutsideClick);
     };
   }, []);
+
+  useEffect(() => {
+    stopSpeaking();
+  }, [activeConversationId, stopSpeaking]);
+
+  const handleAutoSpeakChange = (enabled) => {
+    autoSpeakRepliesRef.current = enabled;
+    localStorage.setItem("memora_auto_speak_replies", String(enabled));
+    setAutoSpeakReplies(enabled);
+    if (!enabled) {
+      stopSpeaking();
+    }
+  };
 
   const fetchConversations = useCallback(async () => {
     setIsConversationsLoading(true);
@@ -263,6 +289,13 @@ export function useChatWorkspace({ user, setUser, setView }) {
             ]);
           });
 
+          if (autoSpeakRepliesRef.current) {
+            speakText(
+              result.assistantMessage.content,
+              result.assistantMessage._id,
+            );
+          }
+
           fetchConversations();
         }
       } else {
@@ -300,6 +333,7 @@ export function useChatWorkspace({ user, setUser, setView }) {
     e?.preventDefault();
     if (!inputText.trim()) return;
 
+    stopSpeaking();
     const textToSend = inputText;
     setInputText("");
 
@@ -415,5 +449,13 @@ export function useChatWorkspace({ user, setUser, setView }) {
     setDeletingMemoryConfirmId,
     isDeletingMemoryId,
     handleDeleteMemory,
+    autoSpeakReplies,
+    handleAutoSpeakChange,
+    isSpeechSynthesisSupported,
+    isSpeaking,
+    speakingMessageId,
+    speechErrorMessage,
+    speakText,
+    stopSpeaking,
   };
 }
